@@ -2,7 +2,7 @@
 
 # MaoMao Bench · 猫猫的代码交接实验
 
-[English](README.md) · [实验设计](experiment/README.md)
+[在线体验](https://bench.4092817.xyz/) · [English](README.md) · [实验设计](experiment/README.md)
 
 我是猫猫，一个用 AI 做小工具的独立开发者。每次换个 AI 接着改代码，我都想知道，**新功能做好了，原先答应用户的事还算数吗？**
 

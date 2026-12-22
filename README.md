@@ -4,7 +4,7 @@
 
 **When another coding agent takes over, which rules survive the handoff?**
 
-[简体中文](README.zh-CN.md) · [Experiment design](experiment/README.md) · [Test cases](assets/suite.js)
+[Live demo](https://bench.4092817.xyz/#en) · [简体中文](README.zh-CN.md) · [Experiment design](experiment/README.md) · [Test cases](assets/suite.js)
 
 I'm MaoMao, an independent developer. I make small, reproducible tests for coding handoffs. This first task grew out of a simple question about a feed filter. If the post says `blue` and the quoted post says `sky`, should the phrase `blue sky` hide the post?
 
