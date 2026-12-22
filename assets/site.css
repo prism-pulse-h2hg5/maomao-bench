@@ -94,3 +94,31 @@ footer{letter-spacing:0}
 .cap{margin-bottom:1rem}
 section[id]{padding-bottom:2.75rem}
 }
+.actions,.sources,.returns{display:flex;align-items:baseline;flex-wrap:wrap;gap:.8rem 1.5rem}
+.inline,.sources a{color:var(--teal);font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.study{margin:1.6rem 0 1rem}
+.study table{width:100%;border-collapse:collapse;text-align:center;font:700 1.1rem/1.6 var(--mono)}
+.study caption{text-align:left;font:700 1.15rem "Segoe UI","Microsoft YaHei",sans-serif;padding-bottom:.8rem}
+.study thead{font:600 .9rem "Segoe UI","Microsoft YaHei",sans-serif;color:#405a56}
+.study td,.study th{border-bottom:1px solid var(--edge);padding:.62rem 0}
+.study th:first-child{text-align:left}
+.study .bad,.returns span{padding:.22rem .45rem;border-radius:4px}
+.study small{margin:.85rem 0}
+.study dl{margin:1rem 0}
+.study dl>div{grid-template-columns:7rem 1fr}
+.study dd{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.caution{max-width:49rem;color:#405a56}
+.sources{margin-top:1.2rem;font-size:.95rem}
+#probe{background:#fffef9;border:1px solid var(--ink);border-radius:12px;padding:clamp(1rem,2.5vw,2rem)}
+#probe h3{margin-top:0}
+.returns{margin-top:1rem;gap:.6rem;font:700 1rem/1.55 var(--mono),"Microsoft YaHei",sans-serif}
+@media(max-width:32rem){
+.study table{font-size:.9rem}
+.study thead{font-size:.79rem}
+.study dl>div{grid-template-columns:5.5rem 1fr}
+.study dd,.study dt{font-size:.86rem}
+.actions{gap:1rem;font-size:.92rem}
+.cta{padding:.72rem 1rem;gap:.8rem}
+#probes button{padding:.58rem 0;flex:1}
+code{overflow-wrap:anywhere}
+}

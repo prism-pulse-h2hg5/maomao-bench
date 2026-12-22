@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="猫猫的 AI 代码交接实验。试试 12 条检查，找出帖子过滤器改版后悄悄出现的问题。">
+  <meta name="description" content="猫猫的 AI 代码交接实验。查看四次真实交接、八份模型代码和逐项结果，亲手试试哪些错误会漏掉。">
   <title>MaoMao Bench · 猫猫的代码交接实验</title>
   <meta property="og:title" content="MaoMao Bench · AI 接手以后，旧功能还好吗？">
-  <meta property="og:description" content="一道代码交接题，两份交接单，12 条可以亲手验证的测试。">
+  <meta property="og:description" content="四次交接，八份模型代码。审查员发现了歧义，接班的人怎么选？">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://raw.githubusercontent.com/prism-pulse-h2hg5/maomao-bench/main/assets/cover.png">
   <link rel="icon" href="assets/mark.svg">
@@ -18,21 +18,56 @@
   <a id="skip" href="#demo" data-en="Skip to the experiment">跳到实验台</a>
   <header>
     <a class="brand" href="#top"><img width="36" height="36" src="assets/mark.svg" alt="">MaoMao Bench</a>
-    <nav><a href="#demo" data-en="Experiment">实验台</a><a href="#notes" data-en="Method">实验方法</a>
+    <nav><a href="#handoff" data-en="Results">交接结果</a><a href="#demo" data-en="Experiment">实验台</a><a href="#notes" data-en="Method">实验方法</a>
       <button id="lang" lang="en" type="button">English</button></nav>
   </header>
   <main>
     <section class="hero">
       <div>
-        <div class="eyebrow"><i></i><span data-en="Field notes   /   01   ·   Post filters">实验笔记　/　01　·　帖子过滤器</span></div>
-        <h1><span data-en="A new AI takes over.">AI 接手以后，</span><br><span data-en="What breaks?">旧功能还好吗？</span></h1>
+        <div class="eyebrow"><i></i><span data-en="Field notes   /   02   ·   Coding handoffs">实验笔记　/　02　·　代码交接</span></div>
+        <h1><span data-en="AI takes over.">AI 接手以后，</span><br><span data-en="What breaks?">旧功能还好吗？</span></h1>
         <p data-en="I’m MaoMao, an independent developer. I turn the little things an AI might forget during a coding handoff into tests you can run.">我是猫猫，一个独立开发者。我把 AI 接手代码时容易漏掉的小细节，写成你也能跑的测试。</p>
-        <a class="cta" href="#demo"><span data-en="Find the bug">试着找出错误</span><span aria-hidden="true">↓</span></a>
+        <div class="actions"><a class="cta" href="#handoff"><span data-en="See all four runs">看四次交接</span><span aria-hidden="true">↓</span></a>
+          <a href="#demo" class="inline" data-en="Try the filter →">自己试一试 →</a></div>
       </div>
       <figure><img width="500" height="340" src="assets/mascot.svg" alt=""></figure>
     </section>
+    <section id="handoff" aria-labelledby="finding">
+      <div class="cap"><span>01 / <b data-en="MODEL RUNS">模型实测</b></span><span class="status" data-en="GPT-6.3 Astra · 12 sessions · 8 code submissions">GPT-6.3 Astra · 12 个会话 · 8 份代码</span></div>
+      <h2 id="finding" data-en="The reviewer spotted the ambiguity. What changed?">审查员点出了疑问，接班的人改了吗？</h2>
+      <p class="lead" data-en="Each run used three fresh sessions of the same model. One wrote a filter, one left a review note, and one added a separate keyword list for quotes. Both short briefs left one choice open. Both reviewers flagged it. Both successors kept the original choice.">每次交接都用同一模型的三个独立会话。第一位写过滤器，第二位留下审查便笺，第三位给引文加一份独立词表。两次用简短需求时，审查员都指出了同一个疑问，接班的工程师也都沿用了第一版的选择。</p>
+      <div class="desk study">
+        <div class="scores">
+          <table>
+            <caption data-en="Checks passed in each run">四次交接各通过了几项</caption>
+            <thead><tr><th scope="col" data-en="Run">交接</th><th scope="col" data-en="Before">首轮</th><th scope="col" data-en="Retest">旧题复测</th><th scope="col" data-en="New">新题</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1A</th><td><span class="bad">17/18</span></td><td><span class="bad">17/18</span></td><td>6/6</td></tr>
+              <tr><th scope="row">1B</th><td>18/18</td><td>18/18</td><td>6/6</td></tr>
+              <tr><th scope="row">2B</th><td>18/18</td><td>18/18</td><td>6/6</td></tr>
+              <tr><th scope="row">2A</th><td><span class="bad">17/18</span></td><td><span class="bad">17/18</span></td><td>6/6</td></tr>
+            </tbody>
+          </table>
+          <small data-en="A · Short request     /     B · Explicit priority and edge cases">A · 简短需求　/　B · 写明优先级和边界条件</small>
+          <p data-en="All previously passing checks stayed green. Q3 was the only miss, before and after both A handoffs.">原先通过的检查，交接后全部通过。两次 A 唯一没过的都是 Q3，交接前后都一样。</p>
+        </div>
+        <article aria-labelledby="q3title">
+          <div class="eyebrow"><i></i><span data-en="Q3  /  Which match wins?">Q3　/　听谁的？</span></div>
+          <h3 id="q3title" data-en="The body says 雪 (snow). The quote says 猫 (cat).">正文写了「雪」，引文写了「猫」。</h3>
+          <p data-en="The list puts 猫 first. A returns the first matching word on the list. B checks the body first, as the scoring rule requires. A never saw that rule in its brief.">词表里「猫」排在「雪」前面。A 先看词表顺序，B 先查正文。评分规则要求正文优先，但 A 的需求里没写这一条。</p>
+          <dl>
+            <div><dt data-en="Expected">预期</dt><dd>雪</dd></div>
+            <div><dt data-en="A · Both runs">A · 两次</dt><dd data-en="猫 → 猫   ×  unchanged">猫 → 猫　× 仍未通过</dd></div>
+            <div><dt data-en="B · Both runs">B · 两次</dt><dd data-en="雪 → 雪   ✓  passed">雪 → 雪　✓ 均通过</dd></div>
+          </dl>
+          <a href="#demo" id="try-priority" class="inline" data-en="Compare both rules in the demo ↓">到实验台对比两种规则 ↓</a>
+        </article>
+      </div>
+      <p class="caution" data-en="Two pairs on one synthetic task. B gave more information. We cannot separate the effect of the note from the rest of the handoff or rank models.">这道模拟题只跑了两对。B 提供的信息更多，实验也没有单独测便笺的作用。凭这点数据，不能给模型排高低。</p>
+      <div class="sources"><a href="https://github.com/prism-pulse-h2hg5/maomao-bench/tree/main/handoff" data-en="Code and review notes ↗">看代码和审查便笺 ↗</a><a href="handoff/results.json" data-en="All 168 results ↗">逐项结果（168 条）↗</a></div>
+    </section>
     <section id="demo" aria-labelledby="labtitle">
-      <div class="cap"><span>01 / <b data-en="INTERACTIVE TEST">互动实验</b></span><span class="status" data-en="Synthetic examples · No model scores">预设样例 · 暂无模型成绩</span></div>
+      <div class="cap"><span>02 / <b data-en="INTERACTIVE TEST">互动实验</b></span><span class="status" data-en="Synthetic examples · 12 checks">预设样例 · 12 项检查</span></div>
       <h2 id="labtitle" data-en="Two posts. One false match.">两段话，怎么就凑成了一个词？</h2>
       <p class="lead" data-en="A filter now checks quoted posts. If the post says “blue” and the quote says “sky”, should it hide the post for “blue sky”? Pick an implementation to run all 12 checks.">过滤器新增了检查引用帖的功能。正文写了 blue，引文写了 sky。屏蔽词是 blue sky，这条帖子该藏吗？选一种写法，看看它能过几关。</p>
       <noscript>请启用 JavaScript，或在项目目录运行 node check.mjs。</noscript>
@@ -50,21 +85,29 @@
         <article id="case" aria-labelledby="caseTitle" aria-live="polite" aria-atomic="true"></article>
       </div>
     </section>
+    <section id="coverage" aria-labelledby="audit-title">
+      <div class="cap"><span>03 / <b data-en="COVERAGE AUDIT">测试盲区</b></span><span class="status" data-en="Six deliberately faulty filters">六个故意写错的版本</span></div>
+      <h2 id="audit-title" data-en="What can a perfect score miss?">拿了满分，还能错在哪儿？</h2>
+      <p class="lead" data-en="Six faulty filters passed the original 12 checks. I added six more checks, one per defect. Each filter now scores 17/18. Pick a case to see the mismatch.">我故意写错了六个版本，原来的 12 项检查却全给了满分。针对这六处遗漏各补一题后，每个版本都只过了 17 项。点开一题，看看漏掉了什么。</p>
+      <div class="choices" id="probes" role="group" aria-labelledby="audit-title"></div>
+      <div id="probe" aria-live="polite" aria-atomic="true"><h3></h3><p></p><div class="returns"><span class="ok"></span><span class="bad"></span></div></div>
+      <div class="sources"><a href="https://github.com/prism-pulse-h2hg5/maomao-bench/tree/main/audit" data-en="Inspect the six defects ↗">看六个错误版本 ↗</a><a href="audit/results.json" data-en="All 216 control results ↗">预设样例结果（216 条）↗</a></div>
+    </section>
     <section id="notes" aria-labelledby="method">
-      <div class="cap"><span>02 / <b data-en="METHOD">实验方法</b></span></div>
+      <div class="cap"><span>04 / <b data-en="METHOD">实验方法</b></span></div>
       <h2 id="method" data-en="What do these checks prove?">这次到底测到了什么？</h2>
-      <p class="lead" data-en="All four deliberate defects triggered a failing check. The reference passed all 12. This validates these examples only. No model submission has been scored.">我在四个版本里各放了一个错误，测试全部抓到了。参考实现通过了 12 条检查。目前还没有模型交回答卷，不能据此判断哪种交接方式更好。</p>
-      <details><summary data-en="How does the handoff comparison work?">两种交接方式怎么比？</summary>
-        <p data-en="Start from identical code. A gets a short request. B also gets the priority and boundary rules. Use separate sessions with the same model and settings. The briefs differ in information, so a difference cannot be attributed to formatting alone.">两次都从相同的旧代码开始，使用同一个模型、相同设置和独立会话。A 只拿到简短需求，B 还会看到优先级和边界条件。两份交接单的信息量不同，不能把差异单独归功于写法。</p>
-        <a href="experiment/A.txt" data-en="A · Short brief">A · 简短需求</a>　<a href="experiment/B.txt" data-en="B · Expanded brief">B · 补充规则</a>
+      <p class="lead" data-en="I scored each first version on the 12 original checks and the six added probes. After the handoff, I repeated those 18 checks and ran six more for the separate quote list. The examples in the interactive demo are deliberately constructed.">我用最早的 12 题和补上的 6 题给首轮代码评分。交接后重跑这 18 题，再用 6 道新题检查引文独立词表。互动实验台展示的是预先设计的样例。</p>
+      <details><summary data-en="What did each session see?">每个会话拿到了什么？</summary>
+        <p data-en="The first engineer received the starter and a brief. The reviewer saw that brief and the submission. The next engineer received those two items, the note and a new request. No test answers or scores were supplied.">首位工程师拿到初始代码和需求。审查员拿到需求和首轮答卷。接班工程师在这两样之外，还拿到审查便笺和新需求。三个会话都没收到测试答案和分数。</p>
+        <a href="handoff/design.json" data-en="Read the actual prompts and new cases">查看本轮原始提示词和新增测试</a>
       </details>
       <details><summary data-en="How are cases scored?">什么算通过？</summary>
-        <p data-en="Match the exact keyword, including spelling, or return null to keep the post visible. R1–R6 check existing rules. Q1–Q6 check quote behavior. All 12 must pass. One function can pass these checks and still fail on other inputs.">返回的关键词必须和预期完全一致，大小写也要保留。返回 null 表示放行。R1–R6 检查原有规则，Q1–Q6 检查引用功能，12 条都对才算整题通过。通过也不代表能处理所有输入。</p>
+        <p data-en="Match the exact keyword, including spelling, or return null to keep the post visible. R1–R6 check existing rules. Q1–Q6 check quote behavior. The demo uses these 12. The study also scores H1–H6 and, after the handoff, N1–N6. One function can pass these checks and still fail on other inputs.">返回的关键词必须和预期完全一致，大小写也要保留。返回 null 表示放行。R1–R6 检查原有规则，Q1–Q6 检查引用功能，实验台用这 12 题。实测还包含 H1–H6，交接后再加 N1–N6。通过也不代表能处理所有输入。</p>
         <a href="experiment/contract.txt" data-en="Read the original case plan">查看测试设计原文（英文）</a>
       </details>
       <details><summary data-en="How can I reproduce the demo?">我怎么自己复现？</summary>
-        <p data-en="With Node.js 22 or later, run this command in the project folder. The page and the command use the same cases. No dependencies, API key or internet access required.">用 Node.js 22 或更高版本，在项目目录运行下面的命令。网页和命令行共用同一组样例，不用联网，也不需要密钥或第三方依赖。</p>
-        <code>node check.mjs --json</code>
+        <p data-en="With Node.js 22 or later, run these commands in the project folder. The page and the command use the same cases. No dependencies, API key or internet access required.">用 Node.js 22 或更高版本，在项目目录运行下面的命令。网页和命令行共用同一组样例，不用联网，也不需要密钥或第三方依赖。</p>
+        <code>node check.mjs</code><br><code>node audit/audit.mjs</code><br><code>node handoff/replay.mjs</code>
       </details>
     </section>
   </main>

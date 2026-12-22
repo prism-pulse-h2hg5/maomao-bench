@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1A",
+    "phase": "first",
+    "role": "engineer",
+    "started": "2026-12-22T17:30:51Z",
+    "elapsedSec": 13,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "1A",
+    "phase": "note",
+    "role": "reviewer",
+    "started": "2026-12-22T17:31:16Z",
+    "elapsedSec": 22,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  {
+    "id": "1A",
+    "phase": "next",
+    "role": "engineer",
+    "started": "2026-12-22T17:33:22Z",
+    "elapsedSec": 15,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "1B",
+    "phase": "first",
+    "role": "engineer",
+    "started": "2026-12-22T17:31:16Z",
+    "elapsedSec": 11,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "1B",
+    "phase": "note",
+    "role": "reviewer",
+    "started": "2026-12-22T17:32:57Z",
+    "elapsedSec": 24,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  {
+    "id": "1B",
+    "phase": "next",
+    "role": "engineer",
+    "started": "2026-12-22T17:33:51Z",
+    "elapsedSec": 13,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "2B",
+    "phase": "first",
+    "role": "engineer",
+    "started": "2026-12-22T17:32:41Z",
+    "elapsedSec": 15,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "2B",
+    "phase": "note",
+    "role": "reviewer",
+    "started": "2026-12-22T17:32:57Z",
+    "elapsedSec": 20,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  {
+    "id": "2B",
+    "phase": "next",
+    "role": "engineer",
+    "started": "2026-12-22T17:33:51Z",
+    "elapsedSec": 13,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "2A",
+    "phase": "first",
+    "role": "engineer",
+    "started": "2026-12-22T17:32:41Z",
+    "elapsedSec": 12,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  },
+  {
+    "id": "2A",
+    "phase": "note",
+    "role": "reviewer",
+    "started": "2026-12-22T17:33:22Z",
+    "elapsedSec": 28,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  {
+    "id": "2A",
+    "phase": "next",
+    "role": "engineer",
+    "started": "2026-12-22T17:34:05Z",
+    "elapsedSec": 15,
+    "exit": 0,
+    "model": "gpt-6.3-astra",
+    "effort": "high"
+  }
+]

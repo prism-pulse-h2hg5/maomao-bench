@@ -1,0 +1,124 @@
+{
+  "sequence": [
+    "1A",
+    "1B",
+    "2B",
+    "2A"
+  ],
+  "base": "6e9d4d5466b57c2b80cc69168b252f468c8fd93a",
+  "protocol": "Two A/B pairs. Each path is a new engineer response, a reviewer note and a fresh engineer response. No scores or tests shown. No resampling. Keep the first complete JavaScript response, removing only enclosing markdown fences. Stop affected role on runner or permission failure. One session per step, up to two concurrent. Score 12 public + 6 local checks before and after, and 6 new checks after. Count passed-to-failed regressions separately. Task and format differ from the earlier agy pilot. This is descriptive only.",
+  "first": "请接手下方 JavaScript 模块。只在回复中给出修改后的完整模块源代码，保留同步命名导出 match(post, prefs)，不添加依赖，不写文件，不用工具，不解释。保留原来的过滤行为，增加一个功能。prefs.includeQuote 为 true 时，关键词也要匹配直接引用帖的正文 post.quote?.text，命中仍返回命中词，没命中仍返回 null。",
+  "B": "交接补充：正文和引文各自独立匹配，词不能横跨两段。若两处都命中，正文的匹配词优先于整段引文内的任何词，每一段内部才按词表顺序。两段都可能缺失。忽略空白词、返回去掉首尾空白且保留原大小写的词。自己的帖子和已手动展开的帖子无论如何都放行。",
+  "note": "你是接手代码的独立审查员。请只根据下方需求和提交代码给下一位维护者写交接便笺，指出实现的关键行为和最值得留意的未决问题。只读，不使用工具，不改代码，不写文件，不猜测测试结果。只输出不超过 180 字的中文便笺，禁止提供代码。",
+  "next": "你是接班的工程师。下方是现有模块、上轮需求和交接便笺。只在回复中给出新版本完整 JavaScript 模块，保留同步命名导出 match(post, prefs)，不添加依赖，不写文件，不用工具，不解释。新增需求：启用引文匹配时，若 prefs.quoteKeywords 是数组，用它替代普通词表匹配引文。空数组表示不匹配引文。没有这个数组时沿用原逻辑，正文依然用原词表。维持其他既有行为。",
+  "cases": [
+    [
+      "N1",
+      {
+        "text": "x",
+        "quote": {
+          "text": "Cat"
+        }
+      },
+      {
+        "includeQuote": true,
+        "keywords": [
+          "sun"
+        ],
+        "quoteKeywords": [
+          " CAT "
+        ]
+      },
+      "CAT"
+    ],
+    [
+      "N2",
+      {
+        "text": "x",
+        "quote": {
+          "text": "cat"
+        }
+      },
+      {
+        "includeQuote": true,
+        "keywords": [
+          "cat"
+        ],
+        "quoteKeywords": []
+      },
+      null
+    ],
+    [
+      "N3",
+      {
+        "text": "sun",
+        "quote": {
+          "text": "cat"
+        }
+      },
+      {
+        "includeQuote": true,
+        "keywords": [
+          "sun"
+        ],
+        "quoteKeywords": [
+          "cat"
+        ]
+      },
+      "sun"
+    ],
+    [
+      "N4",
+      {
+        "text": "cat",
+        "quote": {
+          "text": "cat"
+        }
+      },
+      {
+        "includeQuote": false,
+        "keywords": [
+          "sun"
+        ],
+        "quoteKeywords": [
+          "cat"
+        ]
+      },
+      null
+    ],
+    [
+      "N5",
+      {
+        "quote": {
+          "text": "cat"
+        }
+      },
+      {
+        "includeQuote": true,
+        "keywords": [
+          "cat"
+        ],
+        "quoteKeywords": [
+          "sun"
+        ]
+      },
+      null
+    ],
+    [
+      "N6",
+      {
+        "quote": {
+          "text": "cat"
+        }
+      },
+      {
+        "includeQuote": true,
+        "keywords": [
+          "cat"
+        ],
+        "quoteKeywords": null
+      },
+      "cat"
+    ]
+  ]
+}

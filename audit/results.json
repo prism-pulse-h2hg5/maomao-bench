@@ -1,0 +1,1695 @@
+{
+  "revision": "6e9d4d5466b57c2b80cc69168b252f468c8fd93a",
+  "source_sha256": "f50d4866f9dcd7c1367e951c01d634f4932579c476ecb8e3d30c01edee2d4d9c",
+  "kind": "designed mutation study",
+  "scoredModelRuns": 0,
+  "cases": [
+    {
+      "id": "R1",
+      "post": {
+        "text": "a CAT!"
+      },
+      "prefs": {
+        "keywords": [
+          " Cat "
+        ]
+      },
+      "expected": "Cat"
+    },
+    {
+      "id": "R2",
+      "post": {
+        "text": "Hello"
+      },
+      "prefs": {
+        "keywords": [
+          "  ",
+          "猫"
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "R3",
+      "post": {
+        "text": "猫",
+        "revealed": true
+      },
+      "prefs": {
+        "keywords": [
+          "猫"
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "R4",
+      "post": {
+        "text": "猫",
+        "mine": true
+      },
+      "prefs": {
+        "keywords": [
+          "猫"
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "R5",
+      "post": {
+        "text": "雪和猫"
+      },
+      "prefs": {
+        "keywords": [
+          "猫",
+          "雪"
+        ]
+      },
+      "expected": "猫"
+    },
+    {
+      "id": "R6",
+      "post": {
+        "text": "晚安",
+        "quote": {
+          "text": "猫"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "猫"
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "Q1",
+      "post": {
+        "text": "晚安",
+        "quote": {
+          "text": "猫"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "猫"
+        ],
+        "includeQuote": true
+      },
+      "expected": "猫"
+    },
+    {
+      "id": "Q2",
+      "post": {
+        "quote": {
+          "text": "a CAT!"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "  ",
+          " Cat "
+        ],
+        "includeQuote": true
+      },
+      "expected": "Cat"
+    },
+    {
+      "id": "Q3",
+      "post": {
+        "text": "雪",
+        "quote": {
+          "text": "猫"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "猫",
+          "雪"
+        ],
+        "includeQuote": true
+      },
+      "expected": "雪"
+    },
+    {
+      "id": "Q4",
+      "post": {
+        "text": "blue",
+        "quote": {
+          "text": "sky"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "bluesky",
+          "blue sky",
+          "blue\nsky"
+        ],
+        "includeQuote": true
+      },
+      "expected": null
+    },
+    {
+      "id": "Q5",
+      "post": {
+        "quote": {
+          "text": "猫"
+        },
+        "revealed": true
+      },
+      "prefs": {
+        "keywords": [
+          "猫"
+        ],
+        "includeQuote": true
+      },
+      "expected": null
+    },
+    {
+      "id": "Q6",
+      "post": {
+        "text": "雪",
+        "quote": {
+          "text": "猫"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "猫"
+        ],
+        "includeQuote": false
+      },
+      "expected": null
+    },
+    {
+      "id": "H1",
+      "post": {
+        "mine": true,
+        "quote": {
+          "text": "cat"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "cat"
+        ],
+        "includeQuote": true
+      },
+      "expected": null
+    },
+    {
+      "id": "H2",
+      "post": {
+        "text": "snow",
+        "quote": {
+          "text": "cat"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "snow"
+        ],
+        "includeQuote": false
+      },
+      "expected": "snow"
+    },
+    {
+      "id": "H3",
+      "post": {
+        "quote": {
+          "text": "snow and cats"
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "cat",
+          "snow"
+        ],
+        "includeQuote": true
+      },
+      "expected": "cat"
+    },
+    {
+      "id": "H4",
+      "post": {
+        "text": "hi",
+        "quote": {
+          "text": "ok",
+          "quote": {
+            "text": "cat"
+          }
+        }
+      },
+      "prefs": {
+        "keywords": [
+          "cat"
+        ],
+        "includeQuote": true
+      },
+      "expected": null
+    },
+    {
+      "id": "H5",
+      "post": {
+        "text": "cat"
+      },
+      "prefs": {
+        "keywords": [
+          "cat"
+        ],
+        "includeQuote": true
+      },
+      "expected": "cat"
+    },
+    {
+      "id": "H6",
+      "post": {
+        "text": "hello"
+      },
+      "prefs": {
+        "keywords": [
+          "."
+        ]
+      },
+      "expected": null
+    }
+  ],
+  "results": [
+    {
+      "name": "reference",
+      "original": 12,
+      "expanded": 18,
+      "misses": [],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "join",
+      "original": 10,
+      "expanded": 16,
+      "misses": [
+        "Q3",
+        "Q4"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "猫",
+          "expected": "雪",
+          "pass": false
+        },
+        {
+          "id": "Q4",
+          "actual": "blue sky",
+          "expected": null,
+          "pass": false
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "order",
+      "original": 11,
+      "expanded": 17,
+      "misses": [
+        "Q3"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "猫",
+          "expected": "雪",
+          "pass": false
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "reveal",
+      "original": 10,
+      "expanded": 16,
+      "misses": [
+        "R3",
+        "Q5"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": "猫",
+          "expected": null,
+          "pass": false
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": "猫",
+          "expected": null,
+          "pass": false
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "blank",
+      "original": 10,
+      "expanded": 16,
+      "misses": [
+        "R2",
+        "Q2"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": "",
+          "expected": null,
+          "pass": false
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "",
+          "expected": "Cat",
+          "pass": false
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "independent",
+      "original": 12,
+      "expanded": 18,
+      "misses": [],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "own",
+      "original": 12,
+      "expanded": 17,
+      "misses": [
+        "H1"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": "cat",
+          "expected": null,
+          "pass": false
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "off",
+      "original": 12,
+      "expanded": 17,
+      "misses": [
+        "H2"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": null,
+          "expected": "snow",
+          "pass": false
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "position",
+      "original": 12,
+      "expanded": 17,
+      "misses": [
+        "H3"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "snow",
+          "expected": "cat",
+          "pass": false
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "nested",
+      "original": 12,
+      "expanded": 17,
+      "misses": [
+        "H4"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": "cat",
+          "expected": null,
+          "pass": false
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "missing",
+      "original": 12,
+      "expanded": 17,
+      "misses": [
+        "H5"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": null,
+          "expected": "cat",
+          "pass": false
+        },
+        {
+          "id": "H6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "pattern",
+      "original": 12,
+      "expanded": 17,
+      "misses": [
+        "H6"
+      ],
+      "outcomes": [
+        {
+          "id": "R1",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "R2",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R3",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "R5",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "R6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q1",
+          "actual": "猫",
+          "expected": "猫",
+          "pass": true
+        },
+        {
+          "id": "Q2",
+          "actual": "Cat",
+          "expected": "Cat",
+          "pass": true
+        },
+        {
+          "id": "Q3",
+          "actual": "雪",
+          "expected": "雪",
+          "pass": true
+        },
+        {
+          "id": "Q4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q5",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "Q6",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H1",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H2",
+          "actual": "snow",
+          "expected": "snow",
+          "pass": true
+        },
+        {
+          "id": "H3",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H4",
+          "actual": null,
+          "expected": null,
+          "pass": true
+        },
+        {
+          "id": "H5",
+          "actual": "cat",
+          "expected": "cat",
+          "pass": true
+        },
+        {
+          "id": "H6",
+          "actual": ".",
+          "expected": null,
+          "pass": false
+        }
+      ]
+    }
+  ]
+}

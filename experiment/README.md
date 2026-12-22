@@ -2,7 +2,7 @@
 
 [Short brief A](A.txt) · [Expanded brief B](B.txt) · [Original case plan](contract.txt) · [Starter file](../starter/filter.mjs)
 
-**Status as of 2026-12-22.** Two generation attempts ended before either produced code. They are unscored. There are zero complete pairs. The purpose of publishing the controls is to let others inspect the scoring procedure.
+**Original pilot only.** A later [multi-session study](../handoff/) used a separate protocol and collected two complete pairs. In the initial pilot, two generation attempts ended before either produced code. They are unscored. There are zero complete pairs. The purpose of publishing the controls is to let others inspect the scoring procedure.
 
 ## Question
 

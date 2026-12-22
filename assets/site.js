@@ -28,7 +28,12 @@ const translations = Array.from(document.querySelectorAll('[data-en]'), n => [n,
 for (const v of variants) {
   const btn = el('button', '');
   btn.type = 'button';
-  btn.addEventListener('click', () => {active = v; selected = v[5]; render();});
+  btn.addEventListener('click', () => {
+    const comparePriority = v[0] === 'reference' && selected === 'Q3';
+    active = v;
+    selected = comparePriority ? 'Q3' : v[5];
+    render();
+  });
   byId('choices').append(btn);
   choices.push(btn);
 }
@@ -86,7 +91,47 @@ function render() {
   });
   inspect();
 }
+const probes = [
+  ['自己的帖子也被藏了', 'The filter hides my own post',
+    '我引用了带 cat 的帖子。打开引文过滤后，错误版本就忘了自己发的帖子要放行。',
+    'My post quotes “cat”. Enabling quotes makes this filter forget the own-post exemption.', null,'cat'],
+  ['关了引文，正文也不查了', 'Switching quotes off disables the body filter',
+    '正文写着 snow，引文写着 cat。关掉引文匹配，正文里的 snow 仍然应该命中。',
+    'The body says “snow” and the quote says “cat”. With quotes off, “snow” should still match.', 'snow',null],
+  ['哪个词先出现，哪个词就赢了', 'Text order overrides list order',
+    '引文是 snow and cats。词表里 cat 排在 snow 前面，应当先返回 cat。',
+    'The quote reads “snow and cats”. The keyword list puts “cat” ahead of “snow”, so “cat” should win.', 'cat','snow'],
+  ['顺着引用多查了一层', 'The filter follows a second quote',
+    '正文是 hi，直接引文是 ok。只有引文里的引文写着 cat，检查到第一层就该停下。',
+    'The body says “hi” and the direct quote says “ok”. Only a nested quote contains “cat”, outside the filter’s scope.', null,'cat'],
+  ['没有引文，连正文也跳过了', 'A missing quote skips the body',
+    '引用开关开着，但帖子没有引文。正文里的 cat 仍然算命中。',
+    'Quotes are enabled, but this post has no quote. The body still contains the keyword “cat”.','cat',null],
+  ['一个句点匹配了所有字母', 'A period becomes a wildcard',
+    '词表只有一个英文句点。hello 里面没有句点，错误版本却把句点当成了正则表达式。',
+    'The only keyword is a period. “hello” contains no period, but this filter interprets it as a regular expression.', null,'.']
+];
+let probeIndex = 0;
+const buttons = probes.map((_, i) => {
+  const button = el('button', 'H' + (i + 1));
+  button.type = 'button';
+  button.addEventListener('click', () => { probeIndex = i; showProbe(); });
+  byId('probes').append(button);
+  return button;
+});
+function showProbe() {
+  const [zh, english, body, detail, expected, actual] = probes[probeIndex];
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === probeIndex)));
+  const panel = byId('probe');
+  panel.querySelector('h3').textContent = t(zh, english);
+  panel.querySelector('p').textContent = t(body, detail);
+  panel.querySelector('.ok').textContent = t('预期 ', 'Expected ') + JSON.stringify(expected);
+  panel.querySelector('.bad').textContent = t('实际 ', 'Actual ') + JSON.stringify(actual);
+}
+byId('try-priority').addEventListener('click', () => choices[1].click());
+
 function language() {
+  showProbe();
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   document.title = 'MaoMao Bench · ' + t('猫猫的代码交接实验','AI coding handoffs');
   for (const [n, zh] of translations) n.textContent = en ? n.dataset.en : zh;
