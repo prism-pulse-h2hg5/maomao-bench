@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" fill="none">
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="19" height="19"><circle cx="3" cy="3" r="1.2" fill="#c9c7b6"/></pattern>
+    <path id="star" d="M0-10V10M-10 0H10" stroke-width="5"/>
+    <g id="paw" stroke="#162f2e" stroke-width="5" stroke-linejoin="round">
+      <path d="M0 0v-10h7v-5h29v6h7v20h-6v6H6v-6H0Z" fill="#fff8e5"/>
+      <path d="M14 16V7m15 9V7" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect x="6" y="8" width="486" height="314" fill="url(#dots)"/>
+  <g stroke="#137361"><use href="#star" x="88" y="80"/><use href="#star" x="411" y="99"/></g>
+  <g stroke="#ed5828"><use href="#star" x="373" y="43"/><use href="#star" x="34" y="258"/></g>
+  <path d="M117 169h-17v-13H82v-11H66v-24H49v12H39v25h8v14h14v12h31" stroke="#162f2e" stroke-width="6" fill="#ff8e43" stroke-linejoin="round"/>
+  <g stroke="#162f2e" stroke-width="6" stroke-linejoin="round">
+    <path d="M167 157v-40h-9V88h10V38h12V24h14v11h12v11h15v10h58V46h15V35h12V24h14v14h12v50h10v29h-9v40Z" fill="#ff8e43"/>
+    <path d="M180 71V43h9v10h12v9h8v9m82 0v-9h8v-9h12V43h9v28" stroke="none" fill="#d64a28"/>
+    <path d="M227 58v16m23-16v24m23-24v16" stroke-width="9"/>
+    <path d="M169 110h22v8h30v-10h12V97h34v11h12v10h30v-8h22v38H169" fill="#fff8e5" stroke="none"/>
+    <path d="M211 88v17m78-17v17" stroke-width="10"/>
+    <path d="M243 105h14l-7 6Z" fill="#162f2e" stroke-width="3"/>
+    <path d="M250 111v6l-7 6h-9m16-6 7 6h9M184 108l-30-5m30 15-32 5m164-15 30-5m-30 15 32 5" stroke-width="4"/>
+    <path d="M196 112h14m80 0h14" stroke="#fc7146"/>
+    <rect x="78" y="151" width="368" height="159" rx="14" fill="#132e2d"/>
+    <rect x="68" y="141" width="368" height="159" rx="14" fill="#b4e4ca"/>
+    <path d="M69 176h365" stroke-width="4"/>
+    <circle cx="92" cy="159" r="5" fill="#fa6837" stroke-width="3"/>
+    <circle cx="110" cy="159" r="5" fill="#fff8e5" stroke-width="3"/>
+    <path d="M391 159h24" stroke-width="4"/>
+    <rect x="93" y="197" width="99" height="49" rx="6" fill="#fffef6" stroke-width="3.5"/>
+    <rect x="211" y="197" width="88" height="49" rx="6" fill="#fffef6" stroke-width="3.5"/>
+    <path d="M142 246v20h113v-20m0 20h58m-9-9 10 9-10 9" stroke-width="3.5"/>
+  </g>
+  <use href="#paw" x="145" y="144"/><use href="#paw" x="311" y="144"/>
+  <g fill="#162f2e" font-family="Consolas,monospace" font-weight="bold" font-size="28" text-anchor="middle">
+    <text x="142" y="230">blue</text><text x="255" y="230">sky</text>
+  </g>
+  <circle cx="364" cy="239" r="35" stroke="#162f2e" stroke-width="5" fill="#ff653c"/>
+  <path d="M349 224l30 30m0-30-30 30" stroke="#162f2e" stroke-width="8"/>
+</svg>

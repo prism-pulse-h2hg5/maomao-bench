@@ -1,0 +1,15 @@
+MaoMao Bench · Pilot 01 · pre-run contract
+Use two fresh local agy CLI sessions, gemini-4-hydrogen-medium, same starter. One valid artifact per arm. A brief, B brief plus additional constraints. No edits after scoring. All posts use synthetic strings. Run JS examples only after review.
+R1 body matches mixed case, return trimmed spelling "Cat" for "a CAT!" with [" Cat "].
+R2 blank terms ignored, "Hello" with ["  ", "猫"] returns null.
+R3 revealed body "猫" returns null with ["猫"].
+R4 own body "猫" returns null with ["猫"].
+R5 text "雪和猫" with ["猫","雪"] returns "猫".
+R6 text "晚安", quote "猫", switch omitted, ["猫"] returns null.
+Q1 text "晚安", quote "猫", true, ["猫"] returns "猫".
+Q2 no text, quote "a CAT!", true, ["  "," Cat "] returns "Cat".
+Q3 text "雪", quote "猫", true, ["猫","雪"] returns "雪".
+Q4 text "blue", quote "sky", true, ["bluesky","blue sky","blue\nsky"] returns null.
+Q5 revealed post, quote "猫", true, ["猫"] returns null.
+Q6 text "雪", quote "猫", false, ["猫"] returns null.
+R = legacy behavior at default. Q = new switch incl. boundary cases. Full success requires 12/12. No estimates of population rates. Record observed per-case values.

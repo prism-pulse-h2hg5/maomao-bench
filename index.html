@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="猫猫的 AI 代码交接实验。试试 12 条检查，找出帖子过滤器改版后悄悄出现的问题。">
+  <title>MaoMao Bench · 猫猫的代码交接实验</title>
+  <meta property="og:title" content="MaoMao Bench · AI 接手以后，旧功能还好吗？">
+  <meta property="og:description" content="一道代码交接题，两份交接单，12 条可以亲手验证的测试。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/prism-pulse-h2hg5/maomao-bench/main/assets/cover.png">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/suite.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <a id="skip" href="#demo" data-en="Skip to the experiment">跳到实验台</a>
+  <header>
+    <a class="brand" href="#top"><img width="36" height="36" src="assets/mark.svg" alt="">MaoMao Bench</a>
+    <nav><a href="#demo" data-en="Experiment">实验台</a><a href="#notes" data-en="Method">实验方法</a>
+      <button id="lang" lang="en" type="button">English</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><i></i><span data-en="Field notes   /   01   ·   Post filters">实验笔记　/　01　·　帖子过滤器</span></div>
+        <h1><span data-en="A new AI takes over.">AI 接手以后，</span><br><span data-en="What breaks?">旧功能还好吗？</span></h1>
+        <p data-en="I’m MaoMao, an independent developer. I turn the little things an AI might forget during a coding handoff into tests you can run.">我是猫猫，一个独立开发者。我把 AI 接手代码时容易漏掉的小细节，写成你也能跑的测试。</p>
+        <a class="cta" href="#demo"><span data-en="Find the bug">试着找出错误</span><span aria-hidden="true">↓</span></a>
+      </div>
+      <figure><img width="500" height="340" src="assets/mascot.svg" alt=""></figure>
+    </section>
+    <section id="demo" aria-labelledby="labtitle">
+      <div class="cap"><span>01 / <b data-en="INTERACTIVE TEST">互动实验</b></span><span class="status" data-en="Synthetic examples · No model scores">预设样例 · 暂无模型成绩</span></div>
+      <h2 id="labtitle" data-en="Two posts. One false match.">两段话，怎么就凑成了一个词？</h2>
+      <p class="lead" data-en="A filter now checks quoted posts. If the post says “blue” and the quote says “sky”, should it hide the post for “blue sky”? Pick an implementation to run all 12 checks.">过滤器新增了检查引用帖的功能。正文写了 blue，引文写了 sky。屏蔽词是 blue sky，这条帖子该藏吗？选一种写法，看看它能过几关。</p>
+      <noscript>请启用 JavaScript，或在项目目录运行 node check.mjs。</noscript>
+      <div id="choices" class="choices" role="group" aria-label="选择实现" data-label="Choose an implementation"></div>
+      <div class="desk">
+        <div class="scores">
+          <div id="total" role="status" aria-live="polite" aria-atomic="true"></div>
+          <p id="explain"></p>
+          <div class="line"><strong data-en="Existing behavior">原有功能</strong><span id="rn"></span></div>
+          <div class="tiles" id="R"></div>
+          <div class="line"><strong data-en="Quote handling">引用功能</strong><span id="qn"></span></div>
+          <div class="tiles" id="Q"></div>
+          <small data-en="Select a case to inspect its input and output.">点任意编号，查看输入和实际结果。</small>
+        </div>
+        <article id="case" aria-labelledby="caseTitle" aria-live="polite" aria-atomic="true"></article>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="method">
+      <div class="cap"><span>02 / <b data-en="METHOD">实验方法</b></span></div>
+      <h2 id="method" data-en="What do these checks prove?">这次到底测到了什么？</h2>
+      <p class="lead" data-en="All four deliberate defects triggered a failing check. The reference passed all 12. This validates these examples only. No model submission has been scored.">我在四个版本里各放了一个错误，测试全部抓到了。参考实现通过了 12 条检查。目前还没有模型交回答卷，不能据此判断哪种交接方式更好。</p>
+      <details><summary data-en="How does the handoff comparison work?">两种交接方式怎么比？</summary>
+        <p data-en="Start from identical code. A gets a short request. B also gets the priority and boundary rules. Use separate sessions with the same model and settings. The briefs differ in information, so a difference cannot be attributed to formatting alone.">两次都从相同的旧代码开始，使用同一个模型、相同设置和独立会话。A 只拿到简短需求，B 还会看到优先级和边界条件。两份交接单的信息量不同，不能把差异单独归功于写法。</p>
+        <a href="experiment/A.txt" data-en="A · Short brief">A · 简短需求</a>　<a href="experiment/B.txt" data-en="B · Expanded brief">B · 补充规则</a>
+      </details>
+      <details><summary data-en="How are cases scored?">什么算通过？</summary>
+        <p data-en="Match the exact keyword, including spelling, or return null to keep the post visible. R1–R6 check existing rules. Q1–Q6 check quote behavior. All 12 must pass. One function can pass these checks and still fail on other inputs.">返回的关键词必须和预期完全一致，大小写也要保留。返回 null 表示放行。R1–R6 检查原有规则，Q1–Q6 检查引用功能，12 条都对才算整题通过。通过也不代表能处理所有输入。</p>
+        <a href="experiment/contract.txt" data-en="Read the original case plan">查看测试设计原文（英文）</a>
+      </details>
+      <details><summary data-en="How can I reproduce the demo?">我怎么自己复现？</summary>
+        <p data-en="With Node.js 22 or later, run this command in the project folder. The page and the command use the same cases. No dependencies, API key or internet access required.">用 Node.js 22 或更高版本，在项目目录运行下面的命令。网页和命令行共用同一组样例，不用联网，也不需要密钥或第三方依赖。</p>
+        <code>node check.mjs --json</code>
+      </details>
+    </section>
+  </main>
+  <footer><a href="https://github.com/prism-pulse-h2hg5/maomao-bench" data-en="Source on GitHub ↗">GitHub 源码 ↗</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+</body>
+</html>
